@@ -15,6 +15,7 @@ local ``Sentences_*.txt`` file or let the loader download the original zip from 
 from __future__ import annotations
 
 import csv
+import html
 import io
 import json
 import random
@@ -63,7 +64,7 @@ def _parse_phrasebank(raw: str) -> list[Item]:
         sentence, label = line.rsplit("@", 1)
         label = label.strip().lower()
         if label in LABELS:
-            items.append(Item(sentence.strip(), label))
+            items.append(Item(html.unescape(sentence.strip()), label))
     return items
 
 
