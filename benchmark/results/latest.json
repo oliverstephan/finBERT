@@ -1,0 +1,303 @@
+{
+  "created": "2026-11-29T21:56:35+00:00",
+  "version": "0.2.0",
+  "datasets": {
+    "phrasebank": {
+      "title": "Financial PhraseBank (all agree)",
+      "language": "en",
+      "reference": "gold",
+      "n": 300,
+      "label_mix": {
+        "neutral": 184,
+        "negative": 40,
+        "positive": 76
+      },
+      "engines": {
+        "finbert": {
+          "model": "ProsusAI/finbert",
+          "n": 300,
+          "accuracy": 0.9733333333333334,
+          "macro_f1": 0.9632266129592333,
+          "f1": {
+            "positive": 0.9803921568627451,
+            "negative": 0.9285714285714285,
+            "neutral": 0.9807162534435261
+          },
+          "confusion": {
+            "positive": {
+              "positive": 75,
+              "negative": 1,
+              "neutral": 0
+            },
+            "negative": {
+              "positive": 0,
+              "negative": 39,
+              "neutral": 1
+            },
+            "neutral": {
+              "positive": 2,
+              "negative": 4,
+              "neutral": 178
+            }
+          },
+          "neg_neu_confusions": 5,
+          "seconds_per_1000": 35.802721666599,
+          "cost_usd_per_1000": 0.0,
+          "explained_share": 0.0,
+          "usage": null
+        },
+        "claude": {
+          "model": "claude-opus-5-5",
+          "n": 300,
+          "accuracy": 0.9566666666666667,
+          "macro_f1": 0.9515189174261254,
+          "f1": {
+            "positive": 0.9500000000000001,
+            "negative": 0.9411764705882353,
+            "neutral": 0.9633802816901409
+          },
+          "confusion": {
+            "positive": {
+              "positive": 76,
+              "negative": 0,
+              "neutral": 0
+            },
+            "negative": {
+              "positive": 0,
+              "negative": 40,
+              "neutral": 0
+            },
+            "neutral": {
+              "positive": 8,
+              "negative": 5,
+              "neutral": 171
+            }
+          },
+          "neg_neu_confusions": 5,
+          "seconds_per_1000": 566.5814640004343,
+          "cost_usd_per_1000": 1.801186666666667,
+          "explained_share": 1.0,
+          "usage": {
+            "input_tokens": 22984,
+            "output_tokens": 22421,
+            "requests": 8,
+            "seconds": 169.9744392001303,
+            "model": "claude-opus-5-5",
+            "cost_usd": 0.5403560000000001,
+            "served_by": [
+              "claude-opus-5-5"
+            ]
+          }
+        }
+      },
+      "disagreements": [
+        {
+          "sentence": "The E7 smartphone will be available for Rs35 ,000 per handset across India , '' Nokia India vice-president & managing director D Shivakumar told reporters .",
+          "gold": "neutral",
+          "finbert": "positive",
+          "claude": "neutral",
+          "claude_reasoning": "Preisangabe für Produkteinführung."
+        },
+        {
+          "sentence": "Finnish meat company Atria can no longer promise a sufficient amount of domestic beef to its customers .",
+          "gold": "negative",
+          "finbert": "neutral",
+          "claude": "negative",
+          "claude_reasoning": "Lieferengpass bei heimischem Rindfleisch."
+        },
+        {
+          "sentence": "However , the broker gave an `` outperform '' recommendation on the stock .",
+          "gold": "positive",
+          "finbert": "negative",
+          "claude": "positive",
+          "claude_reasoning": "Broker-Empfehlung 'Outperform'."
+        },
+        {
+          "sentence": "A 2001 agreement expired earlier this month .",
+          "gold": "neutral",
+          "finbert": "negative",
+          "claude": "neutral",
+          "claude_reasoning": "Auslaufen eines Altvertrags, Auswirkung unklar."
+        },
+        {
+          "sentence": "The solution will be installed in the USA to support the North American operations of the customer .",
+          "gold": "neutral",
+          "finbert": "positive",
+          "claude": "neutral",
+          "claude_reasoning": "Beschreibung des Installationsortes."
+        },
+        {
+          "sentence": "The adjustments concern staff in both the Specialty Papers and the Fiber Composites segments .",
+          "gold": "neutral",
+          "finbert": "negative",
+          "claude": "neutral",
+          "claude_reasoning": "Personalanpassungen betreffen zwei Segmente, ohne Umfangsangabe."
+        },
+        {
+          "sentence": "Mr. McDonald started the evening with his own set , featuring hits from his solo career and his Doobie Brothers years and a selection of R&B cover songs that met with mixed results .",
+          "gold": "neutral",
+          "finbert": "negative",
+          "claude": "neutral",
+          "claude_reasoning": "Konzertbeschreibung ohne Bezug zur Unternehmensbonität."
+        },
+        {
+          "sentence": "- The Group -¦ s cumulative sales during the review period were EUR 48.2 million EUR 53.1 million , 1-9/2007 and profit before taxes was EUR 1.2 1.4 million .",
+          "gold": "neutral",
+          "finbert": "neutral",
+          "claude": "negative",
+          "claude_reasoning": "Umsatz und Vorsteuergewinn gegenüber Vorjahr gesunken."
+        }
+      ]
+    },
+    "german": {
+      "title": "Deutscher Referenzsatz",
+      "language": "de",
+      "reference": "geprüfte Referenz",
+      "status": {
+        "vorgeschlagen": 80
+      },
+      "n": 80,
+      "label_mix": {
+        "negative": 30,
+        "positive": 25,
+        "neutral": 25
+      },
+      "engines": {
+        "finbert": {
+          "model": "ProsusAI/finbert",
+          "n": 80,
+          "accuracy": 0.3125,
+          "macro_f1": 0.15873015873015872,
+          "f1": {
+            "positive": 0.0,
+            "negative": 0.0,
+            "neutral": 0.47619047619047616
+          },
+          "confusion": {
+            "positive": {
+              "positive": 0,
+              "negative": 0,
+              "neutral": 25
+            },
+            "negative": {
+              "positive": 0,
+              "negative": 0,
+              "neutral": 30
+            },
+            "neutral": {
+              "positive": 0,
+              "negative": 0,
+              "neutral": 25
+            }
+          },
+          "neg_neu_confusions": 30,
+          "seconds_per_1000": 41.78248375028488,
+          "cost_usd_per_1000": 0.0,
+          "explained_share": 0.0,
+          "usage": null
+        },
+        "claude": {
+          "model": "claude-opus-5-5",
+          "n": 80,
+          "accuracy": 1.0,
+          "macro_f1": 1.0,
+          "f1": {
+            "positive": 1.0,
+            "negative": 1.0,
+            "neutral": 1.0
+          },
+          "confusion": {
+            "positive": {
+              "positive": 25,
+              "negative": 0,
+              "neutral": 0
+            },
+            "negative": {
+              "positive": 0,
+              "negative": 30,
+              "neutral": 0
+            },
+            "neutral": {
+              "positive": 0,
+              "negative": 0,
+              "neutral": 25
+            }
+          },
+          "neg_neu_confusions": 0,
+          "seconds_per_1000": 607.2527000003902,
+          "cost_usd_per_1000": 1.8725999999999998,
+          "explained_share": 1.0,
+          "usage": {
+            "input_tokens": 5432,
+            "output_tokens": 6404,
+            "requests": 2,
+            "seconds": 48.580216000031214,
+            "model": "claude-opus-5-5",
+            "cost_usd": 0.149808,
+            "served_by": [
+              "claude-opus-5-5"
+            ]
+          }
+        }
+      },
+      "disagreements": [
+        {
+          "sentence": "Die Gesellschaft senkt ihre Umsatzprognose für das laufende Geschäftsjahr auf 1,2 bis 1,3 Milliarden Euro.",
+          "gold": "negative",
+          "finbert": "neutral",
+          "claude": "negative",
+          "claude_reasoning": "Umsatzprognose gesenkt, schwächere Ertragsbasis."
+        },
+        {
+          "sentence": "Das Konzernergebnis vor Steuern ging im dritten Quartal um 38 Prozent zurück.",
+          "gold": "negative",
+          "finbert": "neutral",
+          "claude": "negative",
+          "claude_reasoning": "Vorsteuerergebnis im Quartal um 38 Prozent eingebrochen."
+        },
+        {
+          "sentence": "Die Ratingagentur hat das Emittentenrating von BBB auf BB+ herabgestuft.",
+          "gold": "negative",
+          "finbert": "neutral",
+          "claude": "negative",
+          "claude_reasoning": "Herabstufung unter Investment Grade, höhere Refinanzierungskosten."
+        },
+        {
+          "sentence": "Der Ausblick wurde von stabil auf negativ geändert.",
+          "gold": "negative",
+          "finbert": "neutral",
+          "claude": "negative",
+          "claude_reasoning": "Ausblick negativ, weitere Herabstufung möglich."
+        },
+        {
+          "sentence": "Das Unternehmen hat beim Amtsgericht einen Antrag auf Eröffnung eines Insolvenzverfahrens in Eigenverwaltung gestellt.",
+          "gold": "negative",
+          "finbert": "neutral",
+          "claude": "negative",
+          "claude_reasoning": "Insolvenzantrag in Eigenverwaltung, Kreditausfall wahrscheinlich."
+        },
+        {
+          "sentence": "Die Verschuldung stieg auf das 4,5-Fache des operativen Ergebnisses.",
+          "gold": "negative",
+          "finbert": "neutral",
+          "claude": "negative",
+          "claude_reasoning": "Verschuldungsgrad auf 4,5x gestiegen, hohe Leverage."
+        },
+        {
+          "sentence": "Eine Verletzung der Finanzkennzahlen im Konsortialkredit kann nicht ausgeschlossen werden.",
+          "gold": "negative",
+          "finbert": "neutral",
+          "claude": "negative",
+          "claude_reasoning": "Drohender Covenant-Bruch im Konsortialkredit."
+        },
+        {
+          "sentence": "Die Banken haben einer Stundung der fälligen Tilgungsraten nur unter Auflagen zugestimmt.",
+          "gold": "negative",
+          "finbert": "neutral",
+          "claude": "negative",
+          "claude_reasoning": "Tilgungsstundung nötig, Liquiditätsengpass; nur unter Auflagen gewährt."
+        }
+      ]
+    }
+  }
+}

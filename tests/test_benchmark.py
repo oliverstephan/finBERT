@@ -26,9 +26,10 @@ def test_metrics_perfect_and_confusion():
 def test_phrasebank_parsing_from_zip():
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
-        z.writestr("FinancialPhraseBank-v1.0/Sentences_AllAgree.txt", "Profit rose .@positive\nSales fell .@negative\n")
+        raw = "Profit rose .@positive\nSales fell .@negative\nR&amp;D up .@positive\n"
+        z.writestr("FinancialPhraseBank-v1.0/Sentences_AllAgree.txt", raw)
     items = phrasebank_from_bytes(buf.getvalue())
-    assert items == [Item("Profit rose .", "positive"), Item("Sales fell .", "negative")]
+    assert items == [Item("Profit rose .", "positive"), Item("Sales fell .", "negative"), Item("R&D up .", "positive")]
 
 
 def test_stratified_sample_keeps_mix():
